@@ -27,16 +27,24 @@ main{overflow-x:clip}
 
 /* ---- 棚 ---- */
 .hero{color:var(--pale);padding-bottom:clamp(96px,11vw,150px)}
-.shelf{position:relative;max-width:1720px;margin:auto}
+.shelf{--mark:clamp(16px,8px + 1.55vw,30px);position:relative;max-width:1720px;margin:auto}
 .shelf img{width:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .shelf a{position:absolute;left:calc(var(--l)*1%);top:calc(var(--t)*1%);width:calc(var(--w)*1%);height:calc(var(--h)*1%);text-decoration:none}
 .shelf a::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(255,205,120,.34),transparent);opacity:0;transition:opacity .25s}
-.shelf a span{position:absolute;left:50%;bottom:4%;transform:translate(-50%,6px);background:var(--pale);color:var(--ink);font:1.05rem/1 var(--kana);letter-spacing:.12em;padding:.5em .6em .5em .72em;white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.shelf a span{position:absolute;left:50%;bottom:calc(1.5% + var(--mark)*.7 + 6px);transform:translate(-50%,6px);background:var(--pale);color:var(--ink);font:1.05rem/1 var(--kana);letter-spacing:.12em;padding:.5em .6em .5em .72em;white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
 .shelf a:hover::before,.shelf a:focus-visible::before{opacity:1}
 .shelf a:hover span,.shelf a:focus-visible span{opacity:1;transform:translate(-50%,0)}
 .title{position:relative;width:min(1160px,69vw);margin:clamp(-26px,-1vw,0px) auto 0}
 h1{font-size:clamp(2.5rem,1.2rem + 5vw,5.4rem);line-height:1.15;letter-spacing:.02em;display:flex;align-items:center;gap:.28em}
 .seal{flex:none;writing-mode:vertical-rl;background:var(--shu);color:#faf0e2;font:400 .3em/1 var(--kana);padding:.24em .2em;border-radius:.16em;outline:1px solid #faf0e2;outline-offset:-.12em}
+/* 作品ごとの漢字一文字の印 */
+.mark{display:inline-block;flex:none;width:1.36em;height:1.36em;background:var(--shu);color:#faf0e2;font:400 1em/1.36 var(--kana);letter-spacing:0;text-align:center;border-radius:.15em;outline:max(1px,.03em) solid #faf0e2;outline-offset:min(-2.6px,-.11em);-webkit-user-select:none;user-select:none}
+.shelf .mark{font-size:var(--mark);position:absolute;left:50%;bottom:1.5%;transform:translate(-50%,50%);box-shadow:0 2px 5px rgba(20,12,8,.5)}
+.kana .mark{font-size:.46em;-webkit-mask:url(img/ink.webp) var(--m,0 0)/4.4em;mask:url(img/ink.webp) var(--m,0 0)/4.4em}
+#kibako{--m:-1em -2.3em}#tsugiki{--m:-2.9em -.7em}#tsumugi{--m:-2.2em -2.6em}#shiori{--m:-3.7em -2.7em}#tsunagi{--m:-.5em -1.5em}#tsurugi{--m:-2.4em -2em}#utsushi{--m:-1.5em -.25em}
+.first .mark,.shelf .mark{line-height:1.28}
+.first .mark{margin-left:.42em;vertical-align:.12em}
+.stagger .mark{margin-top:.42em}
 .tagline{font-size:clamp(1.15rem,1rem + .8vw,1.6rem);letter-spacing:.06em;margin:.35em 0 .7em}
 
 /* ---- 場面の境目(蟻組み) ---- */
