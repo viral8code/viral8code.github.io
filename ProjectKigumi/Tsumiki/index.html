@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つみき Tsumiki | 細菌のゲノムを、積み木のように組み立てる。</title>
+<meta name="description" content="細菌のショートリードからゲノムを組み立てるソフトウェア、Tsumikiの紹介ページです。使い方、しくみ、SPAdesとの比較、苦手なことをまとめています。">
+<meta name="theme-color" content="#d6ccc0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="つみき Tsumiki">
+<meta property="og:description" content="細菌のゲノムを、積み木のように組み立てる。">
+<meta property="og:url" content="https://viral8code.github.io/ProjectKigumi/Tsumiki/">
+<meta property="og:image" content="https://viral8code.github.io/ProjectKigumi/Tsumiki/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://viral8code.github.io/ProjectKigumi/Tsumiki/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/shippori-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="top">
+  <p class="back"><a href="../#tsumiki"><span aria-hidden="true">←</span> Project Kigumi</a></p>
+  <div class="top-in">
+    <div class="name">
+      <h1><span class="kana">つみき</span><span class="latin" lang="en">Tsumiki</span></h1>
+      <p class="catch">細菌のゲノムを、<br>積み木のように組み立てる。</p>
+      <p>1種類だけを育てた細菌（単離株）のショートリードから、参照ゲノムを使わずにゲノムを組み立てるソフトウェアです。</p>
+      <p class="links"><a class="main-link" href="https://github.com/viral8code/Tsumiki/releases/latest">ダウンロード</a><a href="https://github.com/viral8code/Tsumiki">ソースコード</a></p>
+      <p class="care">WindowsとLinux（どちらもx64）で使えます。MITライセンスです。まだ実験的なソフトウェアなので、解析に使うときは、参照ゲノムと比べるなどして結果を確かめてください。</p>
+    </div>
+    <figure><img src="../img/tsumiki.webp" width="1200" height="900" fetchpriority="high" alt="積み木を門の形に積んだ置き物"></figure>
+  </div>
+</header>
+
+<main id="main">
+  <section class="use" aria-labelledby="use-h">
+    <div class="words">
+      <h2 id="use-h">渡すのは、リードだけ。</h2>
+      <p>いるものは、リードのファイル（FASTQ）と、結果を置くフォルダの名前だけです。細かい設定は、リードを見てTsumikiが決めます。</p>
+    </div>
+
+    <div class="steps">
+      <fieldset class="os">
+        <legend>お使いのOS</legend>
+        <label><input type="radio" name="os" id="os-win" checked><span>Windows</span></label>
+        <label><input type="radio" name="os" id="os-lin"><span>Linux</span></label>
+      </fieldset>
+      <ol>
+        <li>
+          <h3>ダウンロードして、展開する</h3>
+          <p><a href="https://github.com/viral8code/Tsumiki/releases/latest">公開ページ</a>の「Assets」から、名前が<span class="win"> <code>win-x64.zip</code> </span><span class="lin"> <code>linux-x64.tar.gz</code> </span>で終わるファイルを選びます。大きさは約4 MBです。</p>
+          <p>中身は実行ファイルがひとつだけで、ほかに入れるものはありません。<span class="lin">glibc 2.34以上（Ubuntu 22.04など）で動きます。</span></p>
+        </li>
+        <li>
+          <h3>動くか確かめる</h3>
+          <p><span class="win">ダブルクリックではなく、コマンドで動かします。展開したフォルダをPowerShellで開いて、次の1行を打ちます。</span><span class="lin">展開したフォルダで、次の1行を打ちます。</span>使い方の一覧が出れば、準備は完了です。</p>
+          <div class="cmd win"><pre><code>.\Tsumiki.exe -h</code></pre></div>
+          <div class="cmd lin"><pre><code>./Tsumiki -h</code></pre></div>
+        </li>
+        <li>
+          <h3>組み立てる</h3>
+          <div class="cmd win"><pre><code>.\Tsumiki.exe -1 reads_R1.fastq.gz -2 reads_R2.fastq.gz -t out</code></pre></div>
+          <div class="cmd lin"><pre><code>./Tsumiki -1 reads_R1.fastq.gz -2 reads_R2.fastq.gz -t out</code></pre></div>
+          <dl class="args">
+            <div><dt><code>-1</code> <code>-2</code></dt><dd>ペアになったリードのファイル。片側だけのデータなら <code>-2</code> を外します。</dd></div>
+            <div><dt><code>-t</code></dt><dd>結果を置くフォルダ。同じ名前のフォルダがもうあると、混ざらないように止まります。</dd></div>
+          </dl>
+          <p>2.8 Mbの細菌（深さ53倍）で、4コアのLinuxなら約4分、メモリは最大1.4 GiBでした。</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="words">
+      <h2>終わったら、ここを見る。</h2>
+      <p>できた配列は、<code>out</code> の中の <code>assembly.fasta</code> です。画面の最後に出るまとめで、次の3つを確かめてください。</p>
+    </div>
+    <dl class="look">
+      <div><dt>合計の長さ</dt><dd>近い種のゲノムの大きさに近いか。大きく外れるときは、別の菌の混入や、リードの不足が考えられます。</dd></div>
+      <div><dt>本数とN50</dt><dd>N50は、長い順に足していって、全体の半分に届いたときの配列の長さです。大きいほど、長くつながっています。</dd></div>
+      <div><dt>繋ぎ間違いの見込み</dt><dd>離れた所どうしを誤ってつないだ数の推定です。どこが疑わしいかは <code>assembly.junctions.tsv</code> で見られます。</dd></div>
+    </dl>
+    <div class="words calm">
+      <p><b>「未達」や「完全長ではない」と出ても、失敗ではありません。</b></p>
+      <p>染色体がひとつながりで閉じたかを調べた結果です。ショートリードだけだと、同じ並びが何度も出てくる所で切れるので、1本にならないのがふつうです。</p>
+    </div>
+  </section>
+
+  <section class="flow" aria-labelledby="flow-h">
+    <div class="words">
+      <h2 id="flow-h"><span>切って、</span><span>つないで、</span><span>確かめる。</span></h2>
+      <p>リードをもっと短い並びに切り分けてから、重なりでつなぎ直します。遠回りに見えますが、何百万本ものリードを1本ずつ比べるより、ずっと速く組めます。</p>
+    </div>
+    <ol class="stages">
+      <li><div class="fig"><svg viewBox="0 0 460 226" role="img" aria-label="重なり合う3本のリード。真ん中の1本だけGになっている文字を、ほかの2本に合わせてCに直している。"><defs><pattern id="w1-hinoki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(0 -4)"><image href="../img/wood-hinoki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w1-keyaki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-20 -4)"><image href="../img/wood-keyaki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w1-sakura" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-80 -4)"><image href="../img/wood-sakura.webp" width="560" height="44" preserveAspectRatio="none"/></pattern></defs><g transform="translate(21 18)"><rect width="342" height="34" rx="3" fill="url(#w1-hinoki)"/><path d="M1 1.2H341" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H341" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="19.0" y="24.0">G</text><text x="57.0" y="24.0">A</text><text x="95.0" y="24.0">T</text><text x="133.0" y="24.0">T</text><text x="171.0" y="24.0">A</text><text x="209.0" y="24.0">C</text><text x="247.0" y="24.0">A</text><text x="285.0" y="24.0">G</text><text x="323.0" y="24.0">C</text></g></g><g transform="translate(59 62)"><rect width="342" height="34" rx="3" fill="url(#w1-keyaki)"/><path d="M1 1.2H341" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H341" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="19.0" y="24.0">A</text><text x="57.0" y="24.0">T</text><text x="95.0" y="24.0">T</text><text x="133.0" y="24.0">A</text><rect x="156" y="4" width="30" height="26" rx="3" fill="#c23a22"/><text x="171.0" y="24.0" fill="#fff">G</text><text x="209.0" y="24.0">A</text><text x="247.0" y="24.0">G</text><text x="285.0" y="24.0">C</text><text x="323.0" y="24.0">T</text></g></g><g transform="translate(97 106)"><rect width="342" height="34" rx="3" fill="url(#w1-sakura)"/><path d="M1 1.2H341" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H341" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="19.0" y="24.0">T</text><text x="57.0" y="24.0">T</text><text x="95.0" y="24.0">A</text><text x="133.0" y="24.0">C</text><text x="171.0" y="24.0">A</text><text x="209.0" y="24.0">G</text><text x="247.0" y="24.0">C</text><text x="285.0" y="24.0">T</text><text x="323.0" y="24.0">A</text></g></g><path d="M230.0 140V166" stroke="#c23a22" stroke-width="2.5"/><circle cx="230.0" cy="190" r="22" fill="#f6eede" stroke="#c23a22" stroke-width="2.5"/><text x="230.0" y="197" fill="#26211e" text-anchor="middle" font-size="20" font-weight="700">C</text><text x="264.0" y="196" text-anchor="start" fill="#f6eede" font-size="17" font-weight="500">ほかに合わせて直す</text></svg></div><div><h3>整える</h3><p>深すぎるデータは、100倍の深さまで間引きます。そのうえで、めったに出てこない並びを読み誤りとみて直します。</p></div></li>
+      <li><div class="fig"><svg viewBox="0 0 460 268" role="img" aria-label="8文字のリードGATTACAGを、1文字ずつずらしながら4文字の並び5個に切り分けている。"><defs><pattern id="w2-hinoki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(0 -4)"><image href="../img/wood-hinoki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w2-keyaki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-20 -4)"><image href="../img/wood-keyaki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w2-kuri" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-40 -4)"><image href="../img/wood-kuri.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w2-sakura" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-80 -4)"><image href="../img/wood-sakura.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w2-tochi" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-100 -4)"><image href="../img/wood-tochi.webp" width="560" height="44" preserveAspectRatio="none"/></pattern></defs><g transform="translate(60 14)"><rect width="304" height="34" rx="3" fill="url(#w2-tochi)"/><path d="M1 1.2H303" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H303" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="19.0" y="24.0">G</text><text x="57.0" y="24.0">A</text><text x="95.0" y="24.0">T</text><text x="133.0" y="24.0">T</text><text x="171.0" y="24.0">A</text><text x="209.0" y="24.0">C</text><text x="247.0" y="24.0">A</text><text x="285.0" y="24.0">G</text></g></g><text x="52" y="37" text-anchor="end" fill="#f6eede" font-size="17" font-weight="500"></text><g transform="translate(60 64)"><rect width="152" height="34" rx="3" fill="url(#w2-hinoki)"/><path d="M1 1.2H151" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H151" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="19.0" y="24.0">G</text><text x="57.0" y="24.0">A</text><text x="95.0" y="24.0">T</text><text x="133.0" y="24.0">T</text></g></g><g transform="translate(98 103)"><rect width="152" height="34" rx="3" fill="url(#w2-sakura)"/><path d="M1 1.2H151" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H151" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="19.0" y="24.0">A</text><text x="57.0" y="24.0">T</text><text x="95.0" y="24.0">T</text><text x="133.0" y="24.0">A</text></g></g><g transform="translate(136 142)"><rect width="152" height="34" rx="3" fill="url(#w2-kuri)"/><path d="M1 1.2H151" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H151" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="19.0" y="24.0">T</text><text x="57.0" y="24.0">T</text><text x="95.0" y="24.0">A</text><text x="133.0" y="24.0">C</text></g></g><g transform="translate(174 181)"><rect width="152" height="34" rx="3" fill="url(#w2-keyaki)"/><path d="M1 1.2H151" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H151" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="19.0" y="24.0">T</text><text x="57.0" y="24.0">A</text><text x="95.0" y="24.0">C</text><text x="133.0" y="24.0">A</text></g></g><g transform="translate(212 220)"><rect width="152" height="34" rx="3" fill="url(#w2-hinoki)"/><path d="M1 1.2H151" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H151" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="19.0" y="24.0">A</text><text x="57.0" y="24.0">C</text><text x="95.0" y="24.0">A</text><text x="133.0" y="24.0">G</text></g></g></svg></div><div><h3>切る</h3><p>リードを、1文字ずつずらしながら同じ長さの短い並びに切ります。これをk-merと呼び、長さをkで表します。図はkが4のときです。</p></div></li>
+      <li><div class="fig"><svg viewBox="0 0 460 240" role="img" aria-label="4文字の並びが、3文字ずつ重なりながら線でつながって1本の道になっている。途中から出た行き止まりの枝TACGには、ばつ印が付いている。"><defs><pattern id="w3-hinoki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(0 -4)"><image href="../img/wood-hinoki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w3-keyaki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-20 -4)"><image href="../img/wood-keyaki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w3-kuri" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-40 -4)"><image href="../img/wood-kuri.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w3-sakura" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-80 -4)"><image href="../img/wood-sakura.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w3-tochi" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-100 -4)"><image href="../img/wood-tochi.webp" width="560" height="44" preserveAspectRatio="none"/></pattern></defs><g stroke="#cdbfa9" stroke-width="3" fill="none"><path d="M124 37H178M282 37H336M388.0 54V108M336 125H282M178 125H124"/><path d="M440 37H446Q456 37 456 47V191Q456 201 446 201H282" stroke-dasharray="3 8" stroke-linecap="round" stroke="#c23a22"/></g><g transform="translate(20 20)"><rect width="104" height="34" rx="3" fill="url(#w3-hinoki)"/><path d="M1 1.2H103" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H103" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="13.0" y="24.0">G</text><text x="39.0" y="24.0">A</text><text x="65.0" y="24.0">T</text><text x="91.0" y="24.0">T</text></g></g><g transform="translate(178 20)"><rect width="104" height="34" rx="3" fill="url(#w3-sakura)"/><path d="M1 1.2H103" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H103" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="13.0" y="24.0">A</text><text x="39.0" y="24.0">T</text><text x="65.0" y="24.0">T</text><text x="91.0" y="24.0">A</text></g></g><g transform="translate(336 20)"><rect width="104" height="34" rx="3" fill="url(#w3-kuri)"/><path d="M1 1.2H103" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H103" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="13.0" y="24.0">T</text><text x="39.0" y="24.0">T</text><text x="65.0" y="24.0">A</text><text x="91.0" y="24.0">C</text></g></g><g transform="translate(336 108)"><rect width="104" height="34" rx="3" fill="url(#w3-keyaki)"/><path d="M1 1.2H103" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H103" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="13.0" y="24.0">T</text><text x="39.0" y="24.0">A</text><text x="65.0" y="24.0">C</text><text x="91.0" y="24.0">A</text></g></g><g transform="translate(178 108)"><rect width="104" height="34" rx="3" fill="url(#w3-hinoki)"/><path d="M1 1.2H103" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H103" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="13.0" y="24.0">A</text><text x="39.0" y="24.0">C</text><text x="65.0" y="24.0">A</text><text x="91.0" y="24.0">G</text></g></g><g transform="translate(20 108)"><rect width="104" height="34" rx="3" fill="url(#w3-sakura)"/><path d="M1 1.2H103" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H103" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="13.0" y="24.0">C</text><text x="39.0" y="24.0">A</text><text x="65.0" y="24.0">G</text><text x="91.0" y="24.0">C</text></g></g><g transform="translate(178 184)" opacity="0.55"><rect width="104" height="34" rx="3" fill="url(#w3-tochi)"/><path d="M1 1.2H103" stroke="#fff" stroke-opacity=".6"/><path d="M1 32.8H103" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/><g fill="#26211e" text-anchor="middle" font-size="20" font-weight="700"><text x="13.0" y="24.0">T</text><text x="39.0" y="24.0">A</text><text x="65.0" y="24.0">C</text><text x="91.0" y="24.0">G</text></g></g><path d="M166 178L294 224M294 178L166 224" stroke="#c23a22" stroke-width="3.5" stroke-linecap="round"/><text x="150" y="207" text-anchor="end" fill="#f6eede" font-size="17" font-weight="500">読み誤りの枝</text></svg></div><div><h3>つなぐ</h3><p>1文字を除いて重なるk-merどうしをつなぐと、網のような図（de Bruijnグラフ）ができます。読み誤りから出た枝を落として、残った道を配列にします。</p></div></li>
+      <li><div class="fig"><svg viewBox="0 0 460 172" role="img" aria-label="3本の配列の上に、ペアになったリードがアーチのようにかかって順番を決めている。2本目と3本目の間は、読めていないのでNと書いてある。"><defs><pattern id="w4-keyaki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-20 -4)"><image href="../img/wood-keyaki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w4-kuri" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-40 -4)"><image href="../img/wood-kuri.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w4-sakura" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-80 -4)"><image href="../img/wood-sakura.webp" width="560" height="44" preserveAspectRatio="none"/></pattern></defs><g transform="translate(14 96)"><rect width="150" height="30" rx="3" fill="url(#w4-keyaki)"/><path d="M1 1.2H149" stroke="#fff" stroke-opacity=".6"/><path d="M1 28.8H149" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(190 96)"><rect width="92" height="30" rx="3" fill="url(#w4-sakura)"/><path d="M1 1.2H91" stroke="#fff" stroke-opacity=".6"/><path d="M1 28.8H91" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(336 96)"><rect width="110" height="30" rx="3" fill="url(#w4-kuri)"/><path d="M1 1.2H109" stroke="#fff" stroke-opacity=".6"/><path d="M1 28.8H109" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g fill="none" stroke="#cdbfa9" stroke-width="2.5"><path d="M120 82C120 30 216 30 216 82"/><path d="M140 82C140 30 246 30 246 82"/><path d="M258 82C258 30 360 30 360 82"/><path d="M272 82C272 30 392 30 392 82"/></g><rect x="111" y="80" width="18" height="11" rx="2" fill="#f6eede"/><rect x="131" y="80" width="18" height="11" rx="2" fill="#f6eede"/><rect x="207" y="80" width="18" height="11" rx="2" fill="#f6eede"/><rect x="237" y="80" width="18" height="11" rx="2" fill="#f6eede"/><rect x="249" y="80" width="18" height="11" rx="2" fill="#f6eede"/><rect x="263" y="80" width="18" height="11" rx="2" fill="#f6eede"/><rect x="351" y="80" width="18" height="11" rx="2" fill="#f6eede"/><rect x="383" y="80" width="18" height="11" rx="2" fill="#f6eede"/><text x="309" y="117" text-anchor="middle" fill="#f6eede" font-size="17" font-weight="500">NNN</text><text x="230" y="24" text-anchor="middle" fill="#f6eede" font-size="17" font-weight="500">同じDNA断片の両端を読んだペア</text><text x="309" y="158" text-anchor="middle" fill="#f6eede" font-size="17" font-weight="500">読めていない間</text><path d="M309 126V140" stroke="#cdbfa9" stroke-width="2"/></svg></div><div><h3>並べる</h3><p>1つのDNA断片の両端を読んだペアを手がかりに、配列の順番と向きを決めます。間を読めていない所には、文字の代わりにNを書きます。</p></div></li>
+      <li><div class="fig"><svg viewBox="0 0 460 220" role="img" aria-label="kが21、63、135のときの配列が、それぞれ違う所で切れている。下に、よい所を合わせた長い1本がある。"><defs><pattern id="w5-hinoki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(0 -4)"><image href="../img/wood-hinoki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w5-keyaki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-20 -4)"><image href="../img/wood-keyaki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w5-kuri" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-40 -4)"><image href="../img/wood-kuri.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w5-sakura" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-80 -4)"><image href="../img/wood-sakura.webp" width="560" height="44" preserveAspectRatio="none"/></pattern></defs><text x="78" y="33" text-anchor="end" fill="#f6eede" font-size="17" font-weight="500">k = 21</text><g transform="translate(92 14)"><rect width="70" height="26" rx="3" fill="url(#w5-hinoki)"/><path d="M1 1.2H69" stroke="#fff" stroke-opacity=".6"/><path d="M1 24.8H69" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(170 14)"><rect width="52" height="26" rx="3" fill="url(#w5-hinoki)"/><path d="M1 1.2H51" stroke="#fff" stroke-opacity=".6"/><path d="M1 24.8H51" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(230 14)"><rect width="96" height="26" rx="3" fill="url(#w5-hinoki)"/><path d="M1 1.2H95" stroke="#fff" stroke-opacity=".6"/><path d="M1 24.8H95" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(334 14)"><rect width="40" height="26" rx="3" fill="url(#w5-hinoki)"/><path d="M1 1.2H39" stroke="#fff" stroke-opacity=".6"/><path d="M1 24.8H39" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(382 14)"><rect width="64" height="26" rx="3" fill="url(#w5-hinoki)"/><path d="M1 1.2H63" stroke="#fff" stroke-opacity=".6"/><path d="M1 24.8H63" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><text x="78" y="75" text-anchor="end" fill="#f6eede" font-size="17" font-weight="500">k = 63</text><g transform="translate(92 56)"><rect width="122" height="26" rx="3" fill="url(#w5-sakura)"/><path d="M1 1.2H121" stroke="#fff" stroke-opacity=".6"/><path d="M1 24.8H121" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(230 56)"><rect width="150" height="26" rx="3" fill="url(#w5-sakura)"/><path d="M1 1.2H149" stroke="#fff" stroke-opacity=".6"/><path d="M1 24.8H149" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(388 56)"><rect width="58" height="26" rx="3" fill="url(#w5-sakura)"/><path d="M1 1.2H57" stroke="#fff" stroke-opacity=".6"/><path d="M1 24.8H57" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><text x="78" y="117" text-anchor="end" fill="#f6eede" font-size="17" font-weight="500">k = 135</text><g transform="translate(92 98)"><rect width="88" height="26" rx="3" fill="url(#w5-kuri)"/><path d="M1 1.2H87" stroke="#fff" stroke-opacity=".6"/><path d="M1 24.8H87" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(202 98)"><rect width="244" height="26" rx="3" fill="url(#w5-kuri)"/><path d="M1 1.2H243" stroke="#fff" stroke-opacity=".6"/><path d="M1 24.8H243" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><path d="M269 140V164M260 156L269 166L278 156" stroke="#cdbfa9" stroke-width="2.5" fill="none"/><text x="78" y="196" text-anchor="end" fill="#f6eede" font-size="17" font-weight="500">合わせる</text><g transform="translate(92 176)"><rect width="354" height="30" rx="3" fill="url(#w5-keyaki)"/><path d="M1 1.2H353" stroke="#fff" stroke-opacity=".6"/><path d="M1 28.8H353" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g></svg></div><div><h3>くり返す</h3><p>短いkは、リードの少ない所に強く、長いkは、似た並びのくり返しに強くなります。そこでkを変えて最大6回組み、いちばんよい結果をほかの結果で補います。</p></div></li>
+      <li><div class="fig"><svg viewBox="0 0 460 196" role="img" aria-label="できた配列の上に元のリードを当て直している。3つのつなぎ目のうち1つに、赤いしるしが付いている。"><defs><pattern id="w6-hinoki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(0 -4)"><image href="../img/wood-hinoki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w6-keyaki" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-20 -4)"><image href="../img/wood-keyaki.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w6-pale" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-60 -4)"><image href="../img/wood-pale.webp" width="560" height="44" preserveAspectRatio="none"/></pattern><pattern id="w6-tochi" patternUnits="userSpaceOnUse" width="560" height="44" patternTransform="translate(-100 -4)"><image href="../img/wood-tochi.webp" width="560" height="44" preserveAspectRatio="none"/></pattern></defs><g transform="translate(14 104)"><rect width="432" height="32" rx="3" fill="url(#w6-keyaki)"/><path d="M1 1.2H431" stroke="#fff" stroke-opacity=".6"/><path d="M1 30.8H431" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(14 70)"><rect width="92" height="15" rx="3" fill="url(#w6-pale)"/><path d="M1 1.2H91" stroke="#fff" stroke-opacity=".6"/><path d="M1 13.8H91" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(70 46)"><rect width="96" height="15" rx="3" fill="url(#w6-hinoki)"/><path d="M1 1.2H95" stroke="#fff" stroke-opacity=".6"/><path d="M1 13.8H95" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(150 70)"><rect width="90" height="15" rx="3" fill="url(#w6-tochi)"/><path d="M1 1.2H89" stroke="#fff" stroke-opacity=".6"/><path d="M1 13.8H89" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(196 46)"><rect width="100" height="15" rx="3" fill="url(#w6-pale)"/><path d="M1 1.2H99" stroke="#fff" stroke-opacity=".6"/><path d="M1 13.8H99" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(262 70)"><rect width="84" height="15" rx="3" fill="url(#w6-hinoki)"/><path d="M1 1.2H83" stroke="#fff" stroke-opacity=".6"/><path d="M1 13.8H83" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(318 46)"><rect width="98" height="15" rx="3" fill="url(#w6-tochi)"/><path d="M1 1.2H97" stroke="#fff" stroke-opacity=".6"/><path d="M1 13.8H97" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(364 70)"><rect width="82" height="15" rx="3" fill="url(#w6-pale)"/><path d="M1 1.2H81" stroke="#fff" stroke-opacity=".6"/><path d="M1 13.8H81" stroke="#5a320f" stroke-opacity=".35" stroke-width="2"/></g><path d="M130 104V136" stroke="#26211e" stroke-width="2"/><path d="M226 104V136" stroke="#26211e" stroke-width="2"/><path d="M340 100V140" stroke="#c23a22" stroke-width="5"/><path d="M340 144V160" stroke="#c23a22" stroke-width="2.5"/><text x="446" y="182" text-anchor="end" fill="#f6eede" font-size="17" font-weight="500">疑わしいつなぎ目に、しるしを付ける</text><text x="14" y="30" text-anchor="start" fill="#f6eede" font-size="17" font-weight="500">元のリードを当て直す</text></svg></div><div><h3>確かめる</h3><p>元のリードを当て直して、文字の誤りを直します。最後に、つなぎ目ごとの「誤ってつないだ確率」を書き出します。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="versus" aria-labelledby="vs-h">
+    <div class="words">
+      <h2 id="vs-h">SPAdesと比べる。</h2>
+      <p>細菌の組み立てで広く使われているSPAdesと、同じリードで比べました。完成したゲノムが分かっている株を使い、できた配列を答え合わせした結果です。</p>
+      <p>「長さ」は、答えと食い違う所で切ってから数えたN50（NA50）です。「誤結合」は、離れた所どうしを誤ってつないだ箇所の数です。</p>
+    </div>
+
+    <div class="sheet">
+      <h3>初めて組んだ9種</h3>
+      <p>開発では一度も使わずに取っておいた9種です。長さは同じくらいで、誤結合はTsumikiのほうが少なくなりました。ただし0対4は小さな数なので、差の大きさまでは言えません。</p>
+      <div class="pairs"><div class="pair"><h4>長さ<small>NA50の平均（長いほどよい）</small></h4><p><span class="who">Tsumiki</span><span class="bar t"><i style="width:100.0%"></i><b>25.9万</b></span></p><p><span class="who">SPAdes</span><span class="bar s"><i style="width:99.4%"></i><b>25.7万</b></span></p></div><div class="pair"><h4>誤結合<small>合計の件数（少ないほどよい）</small></h4><p><span class="who">Tsumiki</span><span class="bar t"><i style="width:0.0%"></i><b>0</b></span></p><p><span class="who">SPAdes</span><span class="bar s"><i style="width:100.0%"></i><b>4</b></span></p></div></div>
+      <p class="cap" id="cap">種ごとの結果。長さの単位は塩基です。<i lang="la">Saccharolobus</i> は古細菌で、ほかは細菌です。<span class="key"><i class="t"></i>Tsumiki<i class="s"></i>SPAdes</span></p>
+      <div class="tb" role="table" aria-labelledby="cap">
+        <div class="tr head" role="row"><span role="columnheader">種</span><span role="columnheader">長さ（NA50）</span><span role="columnheader">誤結合</span></div>
+        <div class="tr" role="row"><span class="sp" role="rowheader" lang="la">Leptospira</span><span class="len" role="cell"><span class="bar t"><i style="width:100.0%"></i><b>107.6万</b></span><span class="bar s"><i style="width:86.6%"></i><b>93.2万</b></span></span><span class="mis" role="cell"><span class="t">0</span><span class="s">0</span></span></div><div class="tr" role="row"><span class="sp" role="rowheader" lang="la">Nocardia</span><span class="len" role="cell"><span class="bar t"><i style="width:67.4%"></i><b>72.5万</b></span><span class="bar s"><i style="width:51.8%"></i><b>55.8万</b></span></span><span class="mis" role="cell"><span class="t">0</span><span class="s">1</span></span></div><div class="tr" role="row"><span class="sp" role="rowheader" lang="la">Bacteroides</span><span class="len" role="cell"><span class="bar t"><i style="width:51.4%"></i><b>55.3万</b></span><span class="bar s"><i style="width:51.5%"></i><b>55.4万</b></span></span><span class="mis" role="cell"><span class="t">0</span><span class="s">0</span></span></div><div class="tr" role="row"><span class="sp" role="rowheader" lang="la">Cellulomonas</span><span class="len" role="cell"><span class="bar t"><i style="width:32.9%"></i><b>35.4万</b></span><span class="bar s"><i style="width:32.8%"></i><b>35.3万</b></span></span><span class="mis" role="cell"><span class="t">0</span><span class="s">0</span></span></div><div class="tr" role="row"><span class="sp" role="rowheader" lang="la">Helicobacter</span><span class="len" role="cell"><span class="bar t"><i style="width:21.8%"></i><b>23.5万</b></span><span class="bar s"><i style="width:21.8%"></i><b>23.5万</b></span></span><span class="mis" role="cell"><span class="t">0</span><span class="s">0</span></span></div><div class="tr" role="row"><span class="sp" role="rowheader" lang="la">Cutibacterium</span><span class="len" role="cell"><span class="bar t"><i style="width:20.3%"></i><b>21.9万</b></span><span class="bar s"><i style="width:30.1%"></i><b>32.4万</b></span></span><span class="mis" role="cell"><span class="t">0</span><span class="s">0</span></span></div><div class="tr" role="row"><span class="sp" role="rowheader" lang="la">Synechocystis</span><span class="len" role="cell"><span class="bar t"><i style="width:15.9%"></i><b>17.1万</b></span><span class="bar s"><i style="width:16.8%"></i><b>18.1万</b></span></span><span class="mis" role="cell"><span class="t">0</span><span class="s">2</span></span></div><div class="tr" role="row"><span class="sp" role="rowheader" lang="la">Saccharolobus</span><span class="len" role="cell"><span class="bar t"><i style="width:6.7%"></i><b>7.2万</b></span><span class="bar s"><i style="width:6.1%"></i><b>6.6万</b></span></span><span class="mis" role="cell"><span class="t">0</span><span class="s">1</span></span></div><div class="tr" role="row"><span class="sp" role="rowheader" lang="la">Pseudomonas syringae</span><span class="len" role="cell"><span class="bar t"><i style="width:5.0%"></i><b>5.4万</b></span><span class="bar s"><i style="width:5.0%"></i><b>5.4万</b></span></span><span class="mis" role="cell"><span class="t">0</span><span class="s">0</span></span></div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <h3>開発に使った21組</h3>
+      <p>改良のたびに結果を見て、規則を調整してきたデータです。Tsumikiに有利なので、上の9種とは分けて見てください。大きく伸びた2組を除くと、長さの差は30%から15%に縮みます。</p>
+      <div class="pairs"><div class="pair"><h4>長さ<small>NA50の平均（長いほどよい）</small></h4><p><span class="who">Tsumiki</span><span class="bar t"><i style="width:100.0%"></i><b>30.5万</b></span></p><p><span class="who">SPAdes</span><span class="bar s"><i style="width:76.9%"></i><b>23.5万</b></span></p></div><div class="pair"><h4>誤結合<small>合計の件数（少ないほどよい）</small></h4><p><span class="who">Tsumiki</span><span class="bar t"><i style="width:30.0%"></i><b>6</b></span></p><p><span class="who">SPAdes</span><span class="bar s"><i style="width:100.0%"></i><b>20</b></span></p></div></div>
+    </div>
+
+    <div class="sheet">
+      <h3>時間とメモリ</h3>
+      <p><i lang="la">Listeria welshimeri</i> の1株（2.8 Mb、深さ約53倍）を、4コアのLinuxで組みました。SPAdesの <code>--isolate</code> は、誤り訂正を省く速い設定です。時間では、Tsumikiがそれに少し負けています。</p>
+      <div class="pairs"><div class="pair wide"><h4>時間<small>短いほどよい</small></h4><p><span class="who">Tsumiki</span><span class="bar t"><i style="width:55.1%"></i><b>3分45秒</b></span></p><p><span class="who">SPAdes <span>--isolate</span></span><span class="bar s"><i style="width:49.0%"></i><b>3分20秒</b></span></p><p><span class="who">SPAdes <span>--careful</span></span><span class="bar s"><i style="width:100.0%"></i><b>6分48秒</b></span></p></div><div class="pair wide"><h4>メモリの最大<small>少ないほどよい</small></h4><p><span class="who">Tsumiki</span><span class="bar t"><i style="width:70.6%"></i><b>1.37 GiB</b></span></p><p><span class="who">SPAdes <span>--isolate</span></span><span class="bar s"><i style="width:100.0%"></i><b>1.94 GiB</b></span></p><p><span class="who">SPAdes <span>--careful</span></span><span class="bar s"><i style="width:99.5%"></i><b>1.93 GiB</b></span></p></div></div>
+    </div>
+
+    <details class="sheet">
+      <summary>測り方と、数字を読むときの注意</summary>
+      <ul>
+        <li>配列の比較は、Tsumiki v0.12.0と、SPAdes 4.3.0の <code>--isolate</code> です。答え合わせはQUAST 5.3.0（500塩基以上の配列）で、NA50の平均は幾何平均です。</li>
+        <li>初めて組んだ9種は、v0.12.0を公開する前日のコードで測りました。代表のデータでは、v0.12.0と同じ配列になることを確かめています。</li>
+        <li>Nをはさんでつないだ配列も、1本と数えています。Nの所でも切って数え直した比較は、v0.12.0ではまだしていません。</li>
+        <li>21組でSPAdesの設定を組ごとに選ぶと、長さの差は27%、誤結合は6対31になります。</li>
+        <li>このほかに、v0.12.0より少し前のコードで組んだ9種があります。長さは12%上、誤結合は13対55で、55件のうち48件は1つの種から出ました。コードが違うので、上には入れていません。</li>
+        <li>時間とメモリは、v0.12.0になる2日前のコードの値です。3回（<code>--careful</code> だけ2回）の中央値で、ほかの菌や環境では変わります。</li>
+        <li>21組のうち19組の結果と、データの番号、再現の方法は、<a href="https://github.com/viral8code/Tsumiki/blob/master/docs/benchmark.md">ベンチマークの詳細</a>にあります。</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="weak" aria-labelledby="weak-h">
+    <div class="words"><h2 id="weak-h">苦手なことも、先に。</h2></div>
+    <dl>
+      <div><dt>リードの少ない所</dt><dd>読めた数が少ない所は、つながずに切ったままにします。上の9種の <i lang="la">Cutibacterium</i> では、主にそのせいで、SPAdesより長さが33%短くなりました。</dd></div>
+      <div><dt>Nの多さ</dt><dd>間が読めていないつなぎ目をNで残すので、SPAdesよりNが多めです。上の9種では、10万塩基あたり平均21個と7個でした。</dd></div>
+      <div><dt>大きなゲノム</dt><dd>8.4 Mbの細菌まで、メモリの上限を8 GBにして組めています。ただ、途中のデータをメモリに置く設定（<code>-inmem</code>）だと、8 Mbを超えるゲノムで10 GB以上使いました。</dd></div>
+      <div><dt>細菌の単離株でないもの</dt><dd>いろいろな微生物が混ざった試料や、カビ・酵母などの真核生物では試していません。</dd></div>
+      <div><dt>動作を見ていない環境</dt><dd>macOSとLinux（arm64）の実行ファイルも置いていますが、動くかは確かめていません。</dd></div>
+    </dl>
+  </section>
+
+  <section class="film" aria-labelledby="film-h">
+    <h2 id="film-h">断片が輪になるまで</h2>
+    <p>55秒の紹介動画です。音楽が流れます。</p>
+    <video controls preload="none" playsinline width="1280" height="720" poster="img/poster.webp" aria-label="Tsumikiの紹介動画。文字の付いた積み木がつながって網になり、枝が片づいて一本の道になり、最後に大きな輪へ巻き上がる。">
+      <source src="video/tsumiki.mp4" type="video/mp4">
+      <a href="video/tsumiki.mp4">動画を開く</a>
+    </video>
+    <div class="last">
+      <h2>積んでみる</h2>
+      <p class="links"><a class="main-link" href="https://github.com/viral8code/Tsumiki/releases/latest">ダウンロード</a><a href="https://github.com/viral8code/Tsumiki#readme">くわしい使い方</a><a href="https://github.com/viral8code/Tsumiki/blob/master/docs/options.md">オプションの一覧</a><a href="https://github.com/viral8code/Tsumiki/blob/master/docs/outputs.md">出力ファイルの一覧</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-name"><a href="../"><span lang="en">Project Kigumi</span></a></p>
+  <p>書体は <a href="../fonts/OFL-ShipporiMincho.txt">しっぽり明朝 B1</a> と <a href="../fonts/OFL-ZenAntique.txt">Zen Antique</a> を、SIL Open Font Licenseのもとで使っています。</p>
+</footer>
+</body>
+</html>
