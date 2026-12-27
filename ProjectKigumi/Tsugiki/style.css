@@ -27,6 +27,8 @@ dd{margin:0}
 .name{position:absolute;z-index:1;top:0;bottom:6%;left:min(62vw,50vw + 211px);width:min(35vw,560px);display:flex;flex-direction:column;justify-content:center}
 .moon h1{display:block}
 .name .kana{display:block;font-size:clamp(4rem,9vw,8.8rem);line-height:1.05;white-space:nowrap;margin-left:-.05em}
+/* 印の形とかすれは ../style.css の .mark */
+.name .mark{--m:-2.9em -.7em;margin-left:.42em;vertical-align:.12em;line-height:1.28}
 .name .latin{display:block;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.5}
 .catch{font-size:clamp(1.15rem,.7rem + 1.3vw,1.75rem);line-height:1.65;font-weight:700;margin:.5em 0 .8em}
 .moon .main-link,.end .main-link{background:var(--pale);color:var(--ink)}
@@ -164,6 +166,11 @@ details li+li{margin-top:.6em}
   .stages{grid-template-columns:minmax(0,1fr);max-width:520px}
   .fig{aspect-ratio:auto}
   .tags{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* 名前の横に入らない幅では、名前の右下に押す */
+@media (max-width:500px){
+  .name .kana{position:relative}
+  .name .mark{position:absolute;right:.05em;top:calc(100% + .2em);margin:0}
 }
 @media (max-width:640px){
   .steps li{padding-left:0}
