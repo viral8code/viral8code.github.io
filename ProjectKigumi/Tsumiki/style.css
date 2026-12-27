@@ -24,6 +24,8 @@ h3{font-size:1.4rem;letter-spacing:.03em}
 .name{position:absolute;z-index:1;top:0;bottom:6%;left:min(62vw,50vw + 211px);width:min(35vw,560px);display:flex;flex-direction:column;justify-content:center}
 .lamp h1{display:block}
 .name .kana{display:block;font-size:clamp(4rem,9vw,8.8rem);line-height:1.05;white-space:nowrap;margin-left:-.05em}
+/* 名前の横に押す印。形とかすれは ../style.css の .mark。夜の絵では、かすれが字にかからない所を使う */
+.lamp .kana .mark{font-size:.36em;line-height:1.28;margin-left:.22em;--m:-2.3em -1.9em}
 .name .latin{display:block;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.5}
 .catch{font-size:clamp(1.15rem,.7rem + 1.3vw,1.75rem);line-height:1.65;font-weight:700;margin:.5em 0 .8em}
 .lamp .main-link,.end .main-link{background:var(--pale);color:var(--ink)}
@@ -133,7 +135,7 @@ details li+li{margin-top:.6em}
   .lamp img{height:auto;aspect-ratio:1;object-position:50% 50%;-webkit-mask:linear-gradient(#000 84%,transparent);-webkit-mask-composite:initial;mask:linear-gradient(#000 84%,transparent)}
   .lamp picture{max-width:600px;margin:0 auto -20px}
   .name{position:relative;left:auto;top:auto;bottom:auto;width:calc(100vw - 48px);margin:auto;padding-bottom:30px;display:block}
-  .name .kana{font-size:min(27vw,7.4rem)}
+  .name .kana{font-size:min(23.6vw,7.4rem)}
   .look,.stages{grid-template-columns:minmax(0,1fr)}
   .fig{aspect-ratio:auto}
   .stages{max-width:520px}
