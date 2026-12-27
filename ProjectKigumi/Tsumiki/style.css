@@ -6,29 +6,31 @@
   --body:"Shippori T","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
   --kana:"Zen Antique T",var(--body);
   --code:ui-monospace,"Cascadia Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace;
-  --desk:#e0dad0; --rule:#b9ad9d;
+  --desk:#e0dad0; --rule:#b9ad9d; --dusk:#0c0b0f;
 }
 code{font:.9em/1.5 var(--code);overflow-wrap:anywhere}
 h2 span{display:inline-block}
 h3{font-size:1.4rem;letter-spacing:.03em}
 
 /* ---- 表紙 ---- */
-.top{background:var(--morning);overflow:hidden}
-.back{width:var(--page);margin:auto;padding-top:22px;position:relative;z-index:1}
+.lamp{position:relative;background:linear-gradient(var(--dusk) 55%,var(--night));padding:0;max-width:none;overflow:hidden}
+.lamp picture{display:block;max-width:1760px;margin:auto}
+.lamp img{width:100%;height:min(56.25vw,990px,max(94vh,600px));object-fit:cover;object-position:0 48%;
+  -webkit-mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 88%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(#000 80%,transparent) intersect,linear-gradient(90deg,transparent,#000 7%,#000 88%,transparent)}
+.back{position:absolute;z-index:2;top:22px;left:max(24px,(100vw - 1160px)/2)}
 .back a{text-decoration:none;display:inline-block;padding:.35em 0;border-bottom:1px solid transparent}
 .back a:hover{border-color:currentColor}
-.top-in{width:var(--page);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;padding-bottom:40px}
-.name{position:relative;z-index:1}
-.name h1{display:block}
-.name .kana{display:block;font-size:clamp(4.4rem,9.6vw,8.4rem);line-height:1.05;white-space:nowrap;margin-left:-.05em}
-.name .latin{display:block;font-size:2rem;line-height:1.5}
-.catch{font-size:clamp(1.3rem,1rem + 1.2vw,1.75rem);line-height:1.65;font-weight:700;margin:.6em 0 .9em}
-.top figure{margin:-60px -18% -30px -14%;-webkit-mask:linear-gradient(90deg,transparent,#000 26%,#000 80%,transparent),linear-gradient(transparent,#000 16%,#000 80%,transparent);-webkit-mask-composite:source-in;
-  mask:linear-gradient(90deg,transparent,#000 26%,#000 80%,transparent) intersect,linear-gradient(transparent,#000 16%,#000 80%,transparent)}
-.top figure img{width:100%}
+.name{position:absolute;z-index:1;top:0;bottom:6%;left:min(62vw,50vw + 211px);width:min(35vw,560px);display:flex;flex-direction:column;justify-content:center}
+.lamp h1{display:block}
+.name .kana{display:block;font-size:clamp(4rem,9vw,8.8rem);line-height:1.05;white-space:nowrap;margin-left:-.05em}
+.name .latin{display:block;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.5}
+.catch{font-size:clamp(1.15rem,.7rem + 1.3vw,1.75rem);line-height:1.65;font-weight:700;margin:.5em 0 .8em}
+.lamp .main-link,.end .main-link{background:var(--pale);color:var(--ink)}
+.lamp .main-link:hover,.end .main-link:hover{background:#f0b95e}
 
 /* ---- 使い方 ---- */
-.use{background:linear-gradient(var(--morning),var(--desk) 500px);padding:clamp(50px,6vw,90px) 0 clamp(90px,10vw,140px)}
+.use{--edge:var(--morning);background:linear-gradient(var(--morning),var(--desk) 500px);padding:clamp(50px,6vw,90px) 0 clamp(90px,10vw,140px)}
 .steps{width:min(820px,100vw - 48px);margin:clamp(34px,4vw,54px) auto clamp(80px,9vw,120px)}
 .os{border:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5em;margin-bottom:1.6em}
 .os legend{float:left;margin-right:.7em;padding:0}
@@ -48,6 +50,7 @@ h3{font-size:1.4rem;letter-spacing:.03em}
   background:url(../img/wood-hinoki.webp) 0 50%/auto 190%;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(90,50,15,.22),3px 5px 9px rgba(60,45,40,.28)}
 .steps li:nth-child(2)::before{background-image:url(../img/wood-sakura.webp)}
 .steps li:nth-child(3)::before{background-image:url(../img/wood-keyaki.webp)}
+.steps>.care{margin-top:1.4em}
 .steps h3{margin-bottom:.4em}
 .cmd{position:relative;margin:1em 0;background:var(--night);color:var(--pale);border-radius:4px}
 .cmd pre{overflow-x:auto;padding:1em 6.4em 1em 1.2em}
@@ -63,8 +66,8 @@ dd{margin:0}
 .look dt{font-weight:700;font-size:1.25rem;line-height:1.5;padding-bottom:.35em;margin-bottom:.6em;border-bottom:3px solid var(--ink)}
 
 /* ---- 流れ ---- */
-.flow,.versus{position:relative}
-.flow::before,.versus::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:34px;background:var(--edge);
+.use,.flow,.versus{position:relative}
+.use::before,.flow::before,.versus::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:34px;background:var(--edge);
   -webkit-mask:url("../img/dovetail.svg") 50% 100%/148px 34px repeat-x;mask:url("../img/dovetail.svg") 50% 100%/148px 34px repeat-x}
 .flow{--edge:var(--night);background:var(--night);color:var(--pale);padding:clamp(70px,8vw,120px) 0 clamp(90px,10vw,150px)}
 .stages{list-style:none;padding:0;width:min(1080px,100vw - 48px);margin:clamp(44px,5vw,72px) auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,84px) clamp(32px,6vw,88px);counter-reset:g}
@@ -115,16 +118,21 @@ details li+li{margin-top:.6em}
 .weak dt{font-weight:700;font-size:1.1rem}
 
 /* ---- 動画と結び ---- */
-.last{margin-top:clamp(70px,8vw,110px)!important}
-.film .main-link{background:var(--pale);color:var(--ink)}
-.film .main-link:hover{background:#f0b95e}
-.film .links{margin-top:1.2em}
+.pv{padding-top:clamp(30px,4vw,60px);padding-bottom:clamp(90px,10vw,150px);scroll-margin-top:0}
+.pv::before{display:none}
+.end .links{margin-top:1.2em}
 .foot-name a{text-decoration:none}
 .foot-name a:hover{text-decoration:underline}
 
+@media (max-width:1100px) and (min-width:821px){
+  .lamp p{font-size:.95rem;line-height:1.75}
+  .lamp .catch{font-size:1.15rem}
+  .lamp .links{gap:.5em 1.1em;margin-top:1em}
+}
 @media (max-width:820px){
-  .top-in{grid-template-columns:minmax(0,1fr);padding-bottom:10px}
-  .top figure{order:-1;margin:-34px -12% -40px}
+  .lamp img{height:auto;aspect-ratio:1;object-position:50% 50%;-webkit-mask:linear-gradient(#000 84%,transparent);-webkit-mask-composite:initial;mask:linear-gradient(#000 84%,transparent)}
+  .lamp picture{max-width:600px;margin:0 auto -20px}
+  .name{position:relative;left:auto;top:auto;bottom:auto;width:calc(100vw - 48px);margin:auto;padding-bottom:30px;display:block}
   .name .kana{font-size:min(27vw,7.4rem)}
   .look,.stages{grid-template-columns:minmax(0,1fr)}
   .fig{aspect-ratio:auto}

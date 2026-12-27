@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>つみき Tsumiki | 細菌のゲノムを、積み木のように組み立てる。</title>
 <meta name="description" content="細菌のショートリードからゲノムを組み立てるソフトウェア、Tsumikiの紹介ページです。使い方、しくみ、SPAdesとの比較、苦手なことをまとめています。">
-<meta name="theme-color" content="#d6ccc0">
+<meta name="theme-color" content="#0c0b0f">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="つみき Tsumiki">
@@ -25,21 +25,30 @@
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 
-<header class="top">
+<header class="hero lamp">
   <p class="back"><a href="../#tsumiki"><span aria-hidden="true">←</span> Project Kigumi</a></p>
-  <div class="top-in">
-    <div class="name">
-      <h1><span class="kana">つみき</span><span class="latin" lang="en">Tsumiki</span></h1>
-      <p class="catch">細菌のゲノムを、<br>積み木のように組み立てる。</p>
-      <p>1種類だけを育てた細菌（単離株）のショートリードから、参照ゲノムを使わずにゲノムを組み立てるソフトウェアです。</p>
-      <p class="links"><a class="main-link" href="https://github.com/viral8code/Tsumiki/releases/latest">ダウンロード</a><a href="https://github.com/viral8code/Tsumiki">ソースコード</a></p>
-      <p class="care">WindowsとLinux（どちらもx64）で使えます。MITライセンスです。まだ実験的なソフトウェアなので、解析に使うときは、参照ゲノムと比べるなどして結果を確かめてください。</p>
-    </div>
-    <figure><img src="../img/tsumiki.webp" width="1200" height="900" fetchpriority="high" alt="積み木を門の形に積んだ置き物"></figure>
+  <picture>
+    <source media="(max-width:820px)" srcset="img/hero-small.webp" width="900" height="900">
+    <img src="img/hero.webp" width="1920" height="1080" fetchpriority="high" alt="灯りに照らされた卓の上で、A・C・G・Tの文字が付いた積み木が、大きな輪に組み上がっていく絵。輪の外側には同じ文字の並ぶ断片が重なり、右上では最後の断片が、空いた所へ納まろうとしている。">
+  </picture>
+  <div class="name">
+    <h1><span class="kana">つみき</span><span class="latin" lang="en">Tsumiki</span></h1>
+    <p class="catch">細菌のゲノムを、<br>積み木のように組み立てる。</p>
+    <p>1種類だけを育てた細菌（単離株）のショートリードから、参照ゲノムを使わずにゲノムを組み立てるソフトウェアです。</p>
+    <p class="links"><a class="main-link" href="https://github.com/viral8code/Tsumiki/releases/latest">ダウンロード</a><a href="#film">動画を見る</a><a href="https://github.com/viral8code/Tsumiki">ソースコード</a></p>
   </div>
 </header>
 
 <main id="main">
+  <section class="film pv" id="film" aria-labelledby="film-h">
+    <h2 id="film-h">断片が輪になるまで</h2>
+    <p>55秒の紹介動画です。音楽が流れます。</p>
+    <video controls preload="none" playsinline width="1280" height="720" poster="img/poster.webp" aria-label="Tsumikiの紹介動画。文字の付いた積み木がつながって網になり、枝が片づいて一本の道になり、最後に大きな輪へ巻き上がる。">
+      <source src="video/tsumiki.mp4" type="video/mp4">
+      <a href="video/tsumiki.mp4">動画を開く</a>
+    </video>
+  </section>
+
   <section class="use" aria-labelledby="use-h">
     <div class="words">
       <h2 id="use-h">渡すのは、リードだけ。</h2>
@@ -75,6 +84,7 @@
           <p>2.8 Mbの細菌（深さ53倍）で、4コアのLinuxなら約4分、メモリは最大1.4 GiBでした。</p>
         </li>
       </ol>
+      <p class="care">WindowsとLinux（どちらもx64）で使えます。MITライセンスです。まだ実験的なソフトウェアなので、解析に使うときは、参照ゲノムと比べるなどして結果を確かめてください。</p>
     </div>
 
     <div class="words">
@@ -162,17 +172,9 @@
     </dl>
   </section>
 
-  <section class="film" aria-labelledby="film-h">
-    <h2 id="film-h">断片が輪になるまで</h2>
-    <p>55秒の紹介動画です。音楽が流れます。</p>
-    <video controls preload="none" playsinline width="1280" height="720" poster="img/poster.webp" aria-label="Tsumikiの紹介動画。文字の付いた積み木がつながって網になり、枝が片づいて一本の道になり、最後に大きな輪へ巻き上がる。">
-      <source src="video/tsumiki.mp4" type="video/mp4">
-      <a href="video/tsumiki.mp4">動画を開く</a>
-    </video>
-    <div class="last">
-      <h2>積んでみる</h2>
-      <p class="links"><a class="main-link" href="https://github.com/viral8code/Tsumiki/releases/latest">ダウンロード</a><a href="https://github.com/viral8code/Tsumiki#readme">くわしい使い方</a><a href="https://github.com/viral8code/Tsumiki/blob/master/docs/options.md">オプションの一覧</a><a href="https://github.com/viral8code/Tsumiki/blob/master/docs/outputs.md">出力ファイルの一覧</a></p>
-    </div>
+  <section class="film end" aria-labelledby="end-h">
+    <h2 id="end-h">積んでみる</h2>
+    <p class="links"><a class="main-link" href="https://github.com/viral8code/Tsumiki/releases/latest">ダウンロード</a><a href="https://github.com/viral8code/Tsumiki#readme">くわしい使い方</a><a href="https://github.com/viral8code/Tsumiki/blob/master/docs/options.md">オプションの一覧</a><a href="https://github.com/viral8code/Tsumiki/blob/master/docs/outputs.md">出力ファイルの一覧</a></p>
   </section>
 </main>
 
