@@ -69,10 +69,10 @@ li .pick legend{float:none;margin-bottom:.4em}
 .steps li:nth-child(3)::before{background-image:url(../img/wood-keyaki.webp)}
 .steps h3{margin-bottom:.4em}
 .steps>.care{margin-top:1.4em}
-.cmd{position:relative;margin:1em 0;background:var(--night);color:var(--pale);border-radius:4px}
-.cmd pre{overflow-x:auto;padding:1em 6.4em 1em 1.2em}
-.cmd code{font-size:.95rem;overflow-wrap:normal}
-.cmd button{position:absolute;right:8px;top:50%;transform:translateY(-50%);margin:0;min-width:0;padding:.65em .9em;font-size:.88rem;color:var(--pale);border-color:#77768c;background:var(--night)}
+.cmd{display:flex;align-items:center;margin:1em 0;background:var(--night);color:var(--pale);border-radius:4px}
+.cmd pre{flex:1;min-width:0;padding:1em 1.2em;white-space:pre-wrap}
+.cmd code{font-size:.95rem;overflow-wrap:break-word}
+.cmd button{flex:none;margin:8px 8px 8px 0;min-width:0;padding:.65em .9em;font-size:.88rem;color:var(--pale);border-color:#77768c;background:var(--night)}
 .cmd button:hover{background:var(--pale);color:var(--ink)}
 
 /* ---- 見出しの札 ---- */
@@ -168,8 +168,9 @@ details li+li{margin-top:.6em}
 @media (max-width:640px){
   .steps li{padding-left:0}
   .steps li::before{position:static;width:46px;height:46px;font-size:1.35rem;margin-bottom:14px}
-  .cmd pre{padding:1em 1.1em 3.9em}
-  .cmd button{top:auto;bottom:8px;transform:none}
+  .cmd{display:block;padding-bottom:8px}
+  .cmd pre{padding:1em 1.1em .4em}
+  .cmd button{display:block;margin:0 8px 0 auto}
   .tags{grid-template-columns:minmax(0,1fr);gap:26px}
   .head{text-align:left}
   .tr{grid-template-columns:minmax(0,1fr) 3.4em;padding:12px 0}
