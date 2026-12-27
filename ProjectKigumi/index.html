@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Kigumi | 木を組むように、配列を組む。</title>
+<meta name="description" content="対象のちがう8つのゲノムアセンブラを作るプロジェクト、Project Kigumiの紹介ページです。">
+<meta name="theme-color" content="#28293f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Project Kigumi">
+<meta property="og:description" content="木を組むように、配列を組む。対象のちがう8つのゲノムアセンブラ。">
+<meta property="og:url" content="https://viral8code.github.io/ProjectKigumi/">
+<meta property="og:image" content="https://viral8code.github.io/ProjectKigumi/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://viral8code.github.io/ProjectKigumi/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/shippori-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<noscript><style>.bench{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="hero">
+  <nav class="shelf" aria-label="8つの作品">
+    <picture>
+      <source media="(max-width: 700px)" srcset="img/shelf-small.webp" width="1080" height="720">
+      <img src="img/shelf.webp" width="2000" height="900" fetchpriority="high" alt="木を組んだ棚に、8つの作品をかたどった木の置き物が並んでいる">
+    </picture>
+    <!-- 棚のますの位置(%)。前半がPC用の絵、後半がスマホ用の絵 -->
+    <a href="#tsumiki"  style="--l:17.35;--t:13.40;--w:16.91;--h:36.50;--sl:11.45;--st:21.75;--sw:19.87;--sh:29.07"><span>つみき</span></a>
+    <a href="#kibako"   style="--l:33.98;--t:13.52;--w:16.34;--h:36.18;--sl:31.06;--st:21.79;--sw:19.33;--sh:28.87"><span>きばこ</span></a>
+    <a href="#tsugiki"  style="--l:50.32;--t:13.64;--w:16.07;--h:35.87;--sl:50.38;--st:21.83;--sw:19.07;--sh:28.68"><span>つぎき</span></a>
+    <a href="#tsumugi"  style="--l:66.11;--t:13.75;--w:16.07;--h:35.57;--sl:69.19;--st:21.87;--sw:19.07;--sh:28.48"><span>つむぎ</span></a>
+    <a href="#shiori"   style="--l:17.92;--t:49.70;--w:16.61;--h:35.44;--sl:11.99;--st:50.66;--sw:19.58;--sh:28.44"><span>しおり</span></a>
+    <a href="#tsunagi"  style="--l:34.26;--t:49.51;--w:16.06;--h:35.14;--sl:31.32;--st:50.50;--sw:19.06;--sh:28.25"><span>つなぎ</span></a>
+    <a href="#tsurugi"  style="--l:50.32;--t:49.32;--w:15.80;--h:34.85;--sl:50.38;--st:50.35;--sw:18.81;--sh:28.06"><span>つるぎ</span></a>
+    <a href="#utsushi"  style="--l:65.84;--t:49.13;--w:15.79;--h:34.56;--sl:68.93;--st:50.19;--sw:18.81;--sh:27.87"><span>うつし</span></a>
+  </nav>
+  <div class="title">
+    <h1>Project Kigumi<span class="seal" aria-hidden="true">木組</span></h1>
+    <p class="tagline">木を組むように、配列を組む。</p>
+    <p>対象のちがう8つのゲノムアセンブラを作るプロジェクトです。<br>棚の中の作品を選ぶと、それぞれの紹介へ移ります。</p>
+  </div>
+</header>
+
+<main id="main">
+  <section class="pieces">
+    <div class="words">
+      <h2>ゲノムは、断片になって届く。</h2>
+      <p>DNAを読む装置は、長いゲノムを端から端まで一度に読むことができません。手に入るのは、「リード」と呼ばれるたくさんの断片です。</p>
+      <p>リードどうしの重なりを手がかりにして、もとの長い配列へ組み直す。そのためのソフトウェアが、ゲノムアセンブラです。</p>
+    </div>
+
+    <div class="bench" id="bench">
+      <div class="board" id="board" role="img" aria-label="重なり合う5本の断片が並び、下に1本の長い配列ができている。残った1本の断片「ATTAGGC」は、合う場所が2か所あるので組まずに置いてある。"></div>
+      <p class="aside-note"><b>ATTAGGC</b> は、合う場所が2か所あります。どちらか決められないので、組まずに置いておきます。</p>
+      <button type="button" id="toggle" hidden>ばらす</button>
+    </div>
+
+    <div class="words">
+      <h2>無理には、つながない。</h2>
+      <p>同じ並びがゲノムのあちこちに出てくると、断片の行き先がひとつに決まらないことがあります。そこで勘に頼ってつなぐと、本当はない配列ができてしまいます。</p>
+      <p>途中で切れた配列より、まちがってつないだ配列のほうが、あとから気づきにくいものです。だから、噛み合うところだけで組みます。</p>
+    </div>
+  </section>
+
+  <section class="works" aria-labelledby="works-h">
+    <div class="works-head">
+      <h2 id="works-h">相手がちがえば、組み方もちがう。</h2>
+      <p>バクテリアと植物では、ゲノムの大きさも、むずかしいところも違います。そこで、ひとつの道具で全部を引き受ける代わりに、対象ごとに作り分けています。</p>
+    </div>
+
+    <article class="work first" id="tsumiki">
+      <figure><img src="img/tsumiki.webp" width="1200" height="900" alt="積み木を門の形に積んだ置き物"></figure>
+      <div class="text">
+        <h3><span class="kana">つみき</span><span class="latin" lang="en">Tsumiki</span></h3>
+        <p class="target">バクテリア</p>
+        <p>1種類だけを育てたバクテリア（単離株）の、ショートリードからゲノムを組み立てます。リードのファイルと出力先を渡せば動きます。</p>
+        <p>WindowsとLinuxで使えて、実行ファイルはひとつだけ。MITライセンスで公開しています。</p>
+        <p class="links"><a class="main-link" href="https://github.com/viral8code/Tsumiki/releases/latest">ダウンロード</a><a href="https://github.com/viral8code/Tsumiki">使い方とソースコード</a></p>
+        <p class="care">まだ実験的なソフトウェアです。解析に使うときは、参照ゲノムと比べて結果を確かめてください。</p>
+      </div>
+    </article>
+
+    <p class="next">つづく7つは、まだ開発中です。<br>名前と、組もうとしている相手だけ先に紹介します。</p>
+
+    <div class="stagger">
+      <article class="work" id="kibako">
+        <figure><img loading="lazy" src="img/kibako.webp" width="1200" height="900" alt="角を組み継ぎにした、ふた付きの木箱"></figure>
+        <div class="text">
+          <h3><span class="kana">きばこ</span><span class="latin" lang="en">Kibako</span></h3>
+          <p class="target">メタゲノム</p>
+          <p>土や腸の中のように、たくさんの微生物が混ざった試料のゲノム。何がどれだけ入っているかは、前もって分かりません。</p>
+        </div>
+      </article>
+      <article class="work" id="tsugiki">
+        <figure><img loading="lazy" src="img/tsugiki.webp" width="1200" height="900" alt="台木に枝を接いで縄で巻いた接ぎ木。先に若葉が出ている"></figure>
+        <div class="text">
+          <h3><span class="kana">つぎき</span><span class="latin" lang="en">Tsugiki</span></h3>
+          <p class="target">ウイルス</p>
+          <p>小さくて、変わりやすいゲノム。ひとつの試料の中に、少しずつ違う配列が混ざっていることもあります。</p>
+        </div>
+      </article>
+      <article class="work" id="tsumugi">
+        <figure><img loading="lazy" src="img/tsumugi.webp" width="1200" height="900" alt="木枠の中で、薄い木の帯を縦横に織ったもの"></figure>
+        <div class="text">
+          <h3><span class="kana">つむぎ</span><span class="latin" lang="en">Tsumugi</span></h3>
+          <p class="target">真核微生物</p>
+          <p>酵母やカビの仲間。多くはバクテリアより大きなゲノムを、何本もの染色体に分けて持っています。</p>
+        </div>
+      </article>
+      <article class="work" id="shiori">
+        <figure><img loading="lazy" src="img/shiori.webp" width="1200" height="900" alt="積み重ねた木の表紙の本。赤いひものしおりが挟んである"></figure>
+        <div class="text">
+          <h3><span class="kana">しおり</span><span class="latin" lang="en">Shiori</span></h3>
+          <p class="target">メタバイローム</p>
+          <p>海や腸などの試料に含まれる、さまざまなウイルスのゲノム。よく似たものどうしが、まったく違う量で混ざっていることもあります。</p>
+        </div>
+      </article>
+      <article class="work" id="tsunagi">
+        <figure><img loading="lazy" src="img/tsunagi.webp" width="1200" height="900" alt="2組の角材を継ぎ手でつなぎ、木の栓で留めたもの"></figure>
+        <div class="text">
+          <h3><span class="kana">つなぎ</span><span class="latin" lang="en">Tsunagi</span></h3>
+          <p class="target">二倍体の大型真核生物</p>
+          <p>両親から1組ずつ受け継いだ、長いゲノム。ほとんど同じ2組を、取り違えずに見分ける必要があります。</p>
+        </div>
+      </article>
+      <article class="work" id="tsurugi">
+        <figure><img loading="lazy" src="img/tsurugi.webp" width="1200" height="900" alt="剣のような形の葉が5枚、木の鉢から伸びている"></figure>
+        <div class="text">
+          <h3><span class="kana">つるぎ</span><span class="latin" lang="en">Tsurugi</span></h3>
+          <p class="target">倍数体の植物</p>
+          <p>ジャガイモやパンコムギのように、ゲノムを3組以上持つ植物。よく似た配列が、何組も重なっています。</p>
+        </div>
+      </article>
+      <article class="work" id="utsushi">
+        <figure><img loading="lazy" src="img/utsushi.webp" width="1200" height="900" alt="版木から写し取った紙が並ぶ木の台。右下に赤い印が押してある"></figure>
+        <div class="text">
+          <h3><span class="kana">うつし</span><span class="latin" lang="en">Utsushi</span></h3>
+          <p class="target">トランスクリプトーム</p>
+          <p>DNAから写し取られたRNAの集まり。量は遺伝子ごとに大きく違い、同じ遺伝子から何通りもの配列ができることもあります。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="film" aria-labelledby="film-h">
+    <h2 id="film-h">断片が棚になるまで</h2>
+    <p>63秒の紹介動画です。音楽が流れます。</p>
+    <video controls preload="none" playsinline width="1280" height="720" poster="img/poster.webp" aria-label="Project Kigumiの紹介動画。木片が集まって8つの作品になり、最後に1つの棚へ組み上がる。">
+      <source src="video/kigumi.mp4" type="video/mp4">
+      <a href="video/kigumi.mp4">動画を開く</a>
+    </video>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-name" lang="en">Project Kigumi</p>
+  <p>書体は <a href="fonts/OFL-ShipporiMincho.txt">しっぽり明朝 B1</a> と <a href="fonts/OFL-ZenAntique.txt">Zen Antique</a> を、SIL Open Font Licenseのもとで使っています。</p>
+</footer>
+</body>
+</html>
