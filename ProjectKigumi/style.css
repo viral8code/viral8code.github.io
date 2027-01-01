@@ -41,7 +41,7 @@ h1{font-size:clamp(2.5rem,1.2rem + 5vw,5.4rem);line-height:1.15;letter-spacing:.
 .mark{display:inline-block;flex:none;width:1.36em;height:1.36em;background:var(--shu);color:#faf0e2;font:400 1em/1.36 var(--kana);letter-spacing:0;text-align:center;border-radius:.15em;outline:max(1px,.03em) solid #faf0e2;outline-offset:min(-2.6px,-.11em);-webkit-user-select:none;user-select:none}
 .shelf .mark{font-size:var(--mark);position:absolute;left:50%;bottom:1.5%;transform:translate(-50%,50%);box-shadow:0 2px 5px rgba(20,12,8,.5)}
 .kana .mark{font-size:.46em;-webkit-mask:url(img/ink.webp) var(--m,0 0)/4.4em;mask:url(img/ink.webp) var(--m,0 0)/4.4em}
-#kibako{--m:-1em -2.3em}#tsugiki{--m:-2.9em -.7em}#tsumugi{--m:-2.2em -2.6em}#shiori{--m:-3.7em -2.7em}#tsunagi{--m:-.5em -1.5em}#tsurugi{--m:-2.4em -2em}#utsushi{--m:-1.5em -.25em}
+#kibako{--m:-1em -2.3em}#tsugiki{--m:-2.9em -.7em}#tsuzuri{--m:-2.2em -2.6em}#shiori{--m:-3.7em -2.7em}#tsunagi{--m:-.5em -1.5em}#tsurugi{--m:-2.4em -2em}#utsushi{--m:-1.5em -.25em}
 .first .mark,.shelf .mark{line-height:1.28}
 .first .mark{margin-left:.42em;vertical-align:.12em}
 .stagger .mark{margin-top:.42em}
